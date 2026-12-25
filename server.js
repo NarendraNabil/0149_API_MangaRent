@@ -3,6 +3,12 @@ const cors = require('cors');
 require('dotenv').config();
 
 const { db, testConnection } = require('./config/db');
+const authRoutes = require('./routes/auth');
+const genreRoutes = require('./routes/genres');
+const mangaRoutes = require('./routes/mangas');
+const volumeRoutes = require('./routes/volumes');
+const rentalRoutes = require('./routes/rentals');
+const wishlistRoutes = require('./routes/wishlists');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,6 +41,14 @@ app.get('/api/health', async (req, res) => {
     });
   }
 });
+
+// Routes utama
+app.use('/api/auth', authRoutes);
+app.use('/api/genres', genreRoutes);
+app.use('/api/mangas', mangaRoutes);
+app.use('/api/volumes', volumeRoutes);
+app.use('/api/rentals', rentalRoutes);
+app.use('/api/wishlists', wishlistRoutes);
 
 // Jalankan server
 app.listen(PORT, () => {
