@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 require('dotenv').config();
 
 const { db, testConnection } = require('./config/db');
@@ -16,6 +17,7 @@ const PORT = process.env.PORT || 3000;
 // Middleware dasar
 app.use(cors());
 app.use(express.json());
+app.use('/covers', express.static(path.join(__dirname, 'public', 'covers')));
 
 // Endpoint utama (cek server aktif)
 app.get('/', (req, res) => {
