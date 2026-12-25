@@ -3,7 +3,7 @@
 Backend REST API untuk aplikasi **MangaRent** menggunakan **Node.js, Express.js, JWT, dan MySQL (XAMPP)**.
 
 - **Nama:** Narendra Nabil Putra Wardana
-- **NIM (4 Digit Terakhir):** 0149
+- **NIM : 20240140149
 - **Repository API:** https://github.com/NarendraNabil/0149_API_MangaRent.git
 - **Repository Mobile:** https://github.com/NarendraNabil/0149_MangaRent.git
 
