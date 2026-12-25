@@ -4,6 +4,7 @@ const jwt = require('jsonwebtoken');
 const { db } = require('../config/db');
 
 const router = express.Router();
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // POST /api/auth/register
 router.post('/register', async (req, res) => {
@@ -14,6 +15,13 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'Nama, email, dan password wajib diisi.',
+      });
+    }
+
+    if (!EMAIL_REGEX.test(email.trim())) {
+      return res.status(400).json({
+        success: false,
+        message: 'Format email tidak valid.',
       });
     }
 
@@ -69,6 +77,13 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'Email dan password wajib diisi.',
+      });
+    }
+
+    if (!EMAIL_REGEX.test(email.trim())) {
+      return res.status(400).json({
+        success: false,
+        message: 'Format email tidak valid.',
       });
     }
 

@@ -60,6 +60,17 @@ router.post('/', verifyToken, requireAdmin, async (req, res) => {
       });
     }
 
+    const [dup] = await db.query(
+      'SELECT id FROM volumes WHERE manga_id = ? AND nomor_volume = ?',
+      [mId, noVol]
+    );
+    if (dup.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: `Volume ${noVol} untuk manga ini sudah ada.`,
+      });
+    }
+
     const [result] = await db.query(
       'INSERT INTO volumes (manga_id, nomor_volume, stok) VALUES (?, ?, ?)',
       [mId, noVol, qty]
@@ -97,6 +108,17 @@ router.put('/:id', verifyToken, requireAdmin, async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'manga_id wajib diisi, nomor_volume >= 1, dan stok >= 0.',
+      });
+    }
+
+    const [dup] = await db.query(
+      'SELECT id FROM volumes WHERE manga_id = ? AND nomor_volume = ? AND id != ?',
+      [mId, noVol, id]
+    );
+    if (dup.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: `Volume ${noVol} untuk manga ini sudah ada.`,
       });
     }
 
